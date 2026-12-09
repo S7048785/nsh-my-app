@@ -11,7 +11,10 @@ function App() {
   const tab = signal<TabKey>("feed");
 
   return (
-    <View class="flex-1 bg-background pt-[env(safe-area-inset-top)]">
+    <View
+      testID="root"
+      class="flex-1 bg-background pt-[env(safe-area-inset-top)]"
+    >
       <View class="flex-1">
         <Screen
           id="page-feed"
