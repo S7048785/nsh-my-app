@@ -1,4 +1,4 @@
-import { Image, Text, token, View } from "nsh";
+import { Image, signal, Text, token, View } from "nsh";
 
 export type TabKey = "feed" | "dashboard" | "tasks" | "my";
 
@@ -97,14 +97,18 @@ export function BottomTabBar(props: {
   );
 }
 
+// 测试
 export function BottomTabBar2() {
   const tabs = [1, 2, 3, 4];
+  const activeTab = signal<number>(0);
+  const activeClass = `bg-[#0bc8a1] text-white shadow-none!`;
   return (
-    <View class="bg-[#333]/10 h-14 p-1.5 pb-2 rounded-lg gap-2 flex-row items-center justify-center shadow-[inset_0_3px_6px_#00000040,inset_3px_0_6px_#00000026,inset_-3px_0_6px_#00000026,0_4px_6px_#ffffffcc]">
-      {tabs.map((i) => (
+    <View class="bg-[#333]/10 h-16 p-2 rounded-lg gap-2 flex-row items-center justify-center shadow-[inset_0_2px_6px_#00000040,inset_0_0_6px_#00000026,0_4px_6px_#ffffffcc]">
+      {tabs.map((_v, i) => (
         <View
           role="button"
-          class="bg-[#f2f2f2] border border-[#bbb] flex-1 h-[95%] items-center flex justify-center rounded-md transition-all duration-150 ease-out shadow-[0_3px_1px_0_#999] active:shadow-[0_1px_1px_0_#999] active:scale-[0.98]"
+          onPress={() => activeTab.set(i)}
+          class={`bg-background flex-1 h-full items-center flex justify-center rounded-md transition-all duration-150 ease-out shadow-[0_2px_1px_1px_#bbb] active:shadow-[0_1px_1px_0_#999] active:scale-[0.98] ${activeTab() === i ? activeClass : ""}`}
         >
           <Text class="text-lg">asd</Text>
         </View>
