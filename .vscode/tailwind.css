@@ -1,0 +1,56 @@
+/*
+ * 这个文件只给 VS Code 的 Tailwind CSS IntelliSense 插件看，不参与 NSH 构建。
+ * NSH 的 Tailwind 是原生实现，类名在打包时由 nsh 自己校验（nsh test / nsh run 会 warn）。
+ *
+ * 用途：让插件知道这是个 Tailwind v4 项目，并把 nsh.json "theme" 里的 token 名字
+ * 声明出来，这样 bg-primary、text-muted-foreground 这类类名才有补全和色块。
+ *
+ * 注意：下面的色值是按 shadcn/ui 默认主题近似填的，只影响色块预览的观感，
+ * 不影响补全本身——补全靠的是 token 的「名字」。真实颜色以 nsh.json 的 "theme" 为准。
+ */
+
+@import "tailwindcss";
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0a;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #0a0a0a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0a0a0a;
+
+  --color-primary: #171717;
+  --color-primary-foreground: #fafafa;
+  --color-secondary: #f5f5f5;
+  --color-secondary-foreground: #171717;
+
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: #737373;
+  --color-accent: #f5f5f5;
+  --color-accent-foreground: #171717;
+  --color-destructive: #e7000b;
+
+  --color-border: #e5e5e5;
+  --color-input: #e5e5e5;
+  --color-ring: #a1a1a1;
+
+  --color-chart-1: #f54a00;
+  --color-chart-2: #009689;
+  --color-chart-3: #104e64;
+  --color-chart-4: #ffba00;
+  --color-chart-5: #fd9a00;
+
+  --color-sidebar: #fafafa;
+  --color-sidebar-foreground: #0a0a0a;
+  --color-sidebar-primary: #171717;
+  --color-sidebar-primary-foreground: #fafafa;
+  --color-sidebar-accent: #f5f5f5;
+  --color-sidebar-accent-foreground: #171717;
+  --color-sidebar-border: #e5e5e5;
+  --color-sidebar-ring: #a1a1a1;
+
+  --radius: 0.625rem;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+}

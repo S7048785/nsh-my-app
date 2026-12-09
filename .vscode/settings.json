@@ -1,0 +1,14 @@
+{
+  // 让 Tailwind CSS IntelliSense 读 .vscode/tailwind.css 里的 @theme 作为类名字典。
+  // 这个 CSS 文件不参与 NSH 构建，只服务编辑器补全。
+  "tailwindCSS.experimental.configFile": ".vscode/tailwind.css",
+
+  // NSH 用的是 class / classList，不是 className。
+  "tailwindCSS.classAttributes": ["class", "classList", "className"],
+
+  // 我们的写法是 class={cond ? "a" : "b"}，让插件去表达式里找字符串字面量。
+  "tailwindCSS.experimental.classRegex": [
+    ["class=\\{([^}]*)\\}", "[\"'`]([^\"'`]*)[\"'`]"],
+    ["classList=\\{([^}]*)\\}", "[\"'`]([^\"'`]*)[\"'`]"]
+  ]
+}
